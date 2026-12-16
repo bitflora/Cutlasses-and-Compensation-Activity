@@ -7,7 +7,7 @@
 
 ## Methods and limits
 
-- Reviewed the source against the repository’s W3C WCAG 2.1 and 2.2 copies. Checked HTML structure, unique IDs, accessible roles, labels and calculated contrast.
+- Reviewed the source against the W3C WCAG 2.1 and 2.2 Recommendations. Checked HTML structure, unique IDs, accessible roles, labels and calculated contrast.
 - Ran Edge 159 with Playwright at eight widths from 320 to 1366 CSS pixels. Tested keyboard and emulated touch, 200% root text sizing, increased text spacing, replay, print and blocked clipboard recovery. External requests were blocked.
 - Axe found no A or AA violations at 320 and 1366 pixels across all screens, including both states of Show the math. Reviewed narrow tables visually. No physical phone, screen reader or student testing was performed.
 
