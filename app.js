@@ -87,7 +87,7 @@ function fmtGP(n) {
 }
 
 function fmtPct(p) {
-  return (p * 100).toFixed(1) + "%";
+  return Number((p * 100).toFixed(1)) + "%";
 }
 
 function scenarioOrDefault(scenario) {
@@ -262,13 +262,9 @@ function predictionLabel(status) {
 }
 
 function renderPredictionCheck(result) {
-  const statusCorrect = state.predictionStatus === result.status;
-  const netCorrect = state.predictionNet === result.distribution.net;
-  const statusResult = statusCorrect ? "Correct" : "Different from outcome";
-  const netResult = netCorrect ? "Exact" : `Off by ${fmtGP(Math.abs(state.predictionNet - result.distribution.net))}`;
   $("predictionCheckBody").innerHTML = `
-    <tr role="row"><th scope="row" role="rowheader">Compliance forecast</th><td role="cell" data-label="Your forecast">${predictionLabel(state.predictionStatus)}</td><td role="cell" data-label="Actual result">${predictionLabel(result.status)}</td><td role="cell" data-label="Check">${statusResult}</td></tr>
-    <tr role="row"><th scope="row" role="rowheader">Captain's net gold</th><td role="cell" data-label="Your forecast">${fmtGP(state.predictionNet)}</td><td role="cell" data-label="Actual result">${fmtGP(result.distribution.net)}</td><td role="cell" data-label="Check">${netResult}</td></tr>
+    <tr><th scope="row">Audit</th><td>${predictionLabel(state.predictionStatus)}</td><td>${predictionLabel(result.status)}</td></tr>
+    <tr><th scope="row">Net gold</th><td>${fmtGP(state.predictionNet)}</td><td>${fmtGP(result.distribution.net)}</td></tr>
   `;
 }
 
@@ -301,42 +297,49 @@ function renderCaptainTable(result) {
   $("resultCaptainBody").innerHTML = captainRows.map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right;">${b}</td></tr>`).join("");
 }
 
-function renderRuleEvidence(result) {
-  const alloc = result.allocation;
-  const topHeavySentence = alloc.topHeavy
-    ? `HCEs initially received ${fmtPct(alloc.hcePctGross)}, so the Top-Heavy rule was tested.`
-    : `HCEs received ${fmtPct(alloc.hcePctGross)}, so the 60% Top-Heavy threshold did not fire.`;
-  const minimumSentence = alloc.topHeavyAdjustment > 0
-    ? `${CREW[alloc.minimumRecipient].name} started below the ${fmtGP(BASE_SCENARIO.minimumContribution)} minimum. ${fmtGP(alloc.topHeavyAdjustment)} moved from the ${CREW[alloc.fundingRecipient].name}.`
-    : alloc.topHeavy
-      ? `${CREW[alloc.minimumRecipient].name} already met the ${fmtGP(BASE_SCENARIO.minimumContribution)} minimum, so no allocation moved.`
-      : "No Top-Heavy minimum applied because the threshold was not triggered.";
-  const ndtSentence = result.status === "mutiny"
-    ? `After the minimum stage, HCEs held ${fmtPct(alloc.hcePctFinal)}, at or above the 70% mutiny line.`
-    : `After the minimum stage, HCEs held ${fmtPct(alloc.hcePctFinal)}, below the 70% mutiny line.`;
-  const distributionSentence = alloc.mutiny ? "The Captain forfeits the allocation before any fee or penalty applies." : `${result.distribution.deductionLabel} reduced the Captain's allocation to ${fmtGP(result.distribution.net)} net.`;
-  $("ruleEvidence").innerHTML = `<ul class="evidence-list"><li>${topHeavySentence}</li><li>${minimumSentence}</li><li>${ndtSentence}</li><li>${distributionSentence}</li></ul>`;
+function explainResult({ allocation: a, distribution: d }) {
+  const gross = fmtPct(a.hcePctGross);
+  const limit = fmtPct(BASE_SCENARIO.mutinyThreshold);
+  const minimum = fmtGP(BASE_SCENARIO.minimumContribution);
+  const reasons = [];
+  if (!a.topHeavy) {
+    reasons.push(`The Captain and First Mate together received ${gross} of the gold. Only a share above ${fmtPct(BASE_SCENARIO.topHeavyThreshold)} triggers a Top-Heavy warning.`);
+  } else if (!a.topHeavyAdjustment) {
+    reasons.push(`The Captain and First Mate’s combined share of ${gross} triggered a warning but stayed below the ${limit} mutiny threshold. The Swabs already met the ${minimum} minimum, so no gold changed hands.`);
+  } else {
+    reasons.push(`The Captain and First Mate initially claimed ${gross} of the gold. The Captain had to transfer ${fmtGP(a.topHeavyAdjustment)} to the Swabs to meet the ${minimum} minimum.`);
+    const final = fmtPct(a.hcePctFinal);
+    if (a.mutiny) {
+      reasons.push(`The officers still claimed ${final}, enough to trigger mutiny. The Captain forfeited the entire ${fmtGP(d.deduction)} share.`);
+      return reasons.join(" ");
+    }
+    reasons.push(`That brought the officers’ share down to ${final}, below the ${limit} mutiny threshold.`);
+  }
+  reasons.push(d.distributionKey === "bury"
+    ? `The rollover cost the Captain a ${fmtGP(d.deduction)} custodial fee.`
+    : `The 10% early distribution penalty cost the Captain ${fmtGP(d.deduction)}.`);
+  return reasons.join(" ");
 }
 
 function renderResults(result) {
   trackEvent("complete", "Revealed audit");
-  const { allocation, status } = result;
-  const { cash, retirement } = proceeds(result);
+  const { allocation, distribution, status } = result;
   const headline = $("resultHeadline");
   const kind = { safe: "win", "top-heavy": "ok", mutiny: "bad" }[status];
   headline.className = "result-headline result-headline--" + kind;
   headline.textContent = {
-    safe: "Plan passes without a Top-Heavy warning.",
-    "top-heavy": "Top-Heavy warning. The plan passes after the minimum check.",
-    mutiny: "Mutiny! The plan fails. The Captain forfeits the entire share.",
+    safe: "Your plan passed without a Top-Heavy warning.",
+    "top-heavy": "Your plan passed with a Top-Heavy warning.",
+    mutiny: "Mutiny! Your plan failed.",
   }[status];
+  $("netGold").textContent = fmtGP(distribution.net);
+  $("goldUse").textContent = allocation.mutiny ? "The Captain forfeited the entire share."
+    : distribution.distributionKey === "bury" ? "Held for retirement. No cash available for repairs."
+    : "Available now for ship repairs";
+  $("ruleEvidence").textContent = explainResult(result);
+  $("resultMath").open = false;
   $("attemptLabel").textContent = "Attempt " + state.attemptNumber + " · " + selectedChoicesText();
-  $("balances").textContent = "Captain · " + fmtGP(cash) + " available now and " +
-    fmtGP(retirement) + " held for retirement.";
-  const crew = allocation.finalAlloc;
-  $("crewOutcome").textContent = (allocation.mutiny ? "Rejected proposal" : "Crew allocations") +
-    " · First Mate " + fmtGP(crew.mate) + ", Swabs " + fmtGP(crew.swabs) +
-    ", Deckhands " + fmtGP(crew.deckhands) + ".";
+  $("allocationHeading").textContent = allocation.mutiny ? "Rejected proposal (GP)" : "Crew allocation (GP)";
   renderPredictionCheck(result);
   renderAllocationTable(result);
   renderCaptainTable(result);
@@ -346,8 +349,6 @@ function renderResults(result) {
     ? "Changing the distribution alone would still leave the Captain with 0 GP."
     : "With the same split, " + (other === "bury" ? "a rollover would leave " : "a cash payment would provide ") +
       fmtGP(alternate.net) + (other === "bury" ? " for retirement." : " for repairs today.");
-  renderRuleEvidence(result);
-  $("causeExplanation").value = "";
 }
 
 /* --------------------------- Discussion summary --------------------------- */
@@ -366,7 +367,6 @@ function formatAttempt(record, index) {
       ", First Mate " + gold(crew.mate) + ", Swabs " + gold(crew.swabs) + ", Deckhands " + gold(crew.deckhands),
     (a.mutiny ? "Forfeit " : "Charge ") + fmtGP(d.deduction) +
       " | Cash now " + fmtGP(cash) + " | Retirement " + fmtGP(retirement),
-    record.note.trim(),
   ].filter(Boolean).join("\n");
 }
 
@@ -418,7 +418,6 @@ function resetCurrentAttempt(startNewAttempt = false) {
   document.querySelectorAll('input[name="distribution"]').forEach((el) => { el.checked = false; });
   $("predictionStatus").value = "";
   $("predictionNet").value = "";
-  $("causeExplanation").value = "";
   updatePredictionPanel();
   updateFinalizeButton();
 }
@@ -428,7 +427,7 @@ function commitAttempt() {
   const result = evaluatePlan(state.formula, state.distribution);
   state.committed = true;
   state.attempts.push({
-    result, note: "", predictionStatus: state.predictionStatus, predictionNet: state.predictionNet,
+    result, predictionStatus: state.predictionStatus, predictionNet: state.predictionNet,
   });
   renderResults(result);
   hide("sec-game");
@@ -477,10 +476,6 @@ if (typeof document !== "undefined") {
 
     $("predictionStatus").addEventListener("change", updateCommitReadiness);
     $("predictionNet").addEventListener("input", updateCommitReadiness);
-    $("causeExplanation").addEventListener("input", () => {
-      state.attempts.at(-1).note = $("causeExplanation").value;
-      renderSummary();
-    });
     $("finalizeBtn").addEventListener("click", commitAttempt);
 
     $("playAgainBtn").addEventListener("click", () => {

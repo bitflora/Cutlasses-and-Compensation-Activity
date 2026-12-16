@@ -6,9 +6,9 @@
   <title>Cutlasses &amp; Compensation: An ERISA Compliance Game on the High Seas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;1,400&amp;family=Lato:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/cob-brand.css" />
-  <link rel="stylesheet" href="styles.css?v=voyage2" />
+  <link rel="stylesheet" href="styles.css?v=voyage3" />
   <!-- Anonymous, cookieless aggregate usage counts (GoatCounter). -->
   <script data-goatcounter="https://epzmckee.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
@@ -65,7 +65,7 @@
         <li>See why a 10% early-distribution penalty changes the math on cash-out versus rollover.</li>
       </ul>
       <p class="privacy-note small">
-        Your choices, forecasts and notes stay in this tab. Refreshing clears them.
+        Your choices and forecasts stay in this tab. Refreshing clears them.
         Copy your results before leaving. Optional anonymous counts track page visits,
         starts, audits, replays and copy requests. No login is required.
       </p>
@@ -228,75 +228,56 @@
 
     <!-- SECTION 3: RESULTS -->
     <section class="card hidden" id="sec-results">
-      <h2>Articles of Agreement · Final Reckoning</h2>
-
+      <h2>Final Reckoning</h2>
       <div id="resultHeadline" class="result-headline"></div>
-      <p class="attempt-label small" id="attemptLabel"></p>
+      <p class="payout"><strong id="netGold"></strong> <span id="goldUse"></span></p>
 
-      <div class="outcomes">
-        <p id="balances"></p>
-        <p id="crewOutcome"></p>
-      </div>
-      <h3>Prediction check</h3>
-      <p class="small">Your forecast is shown beside the actual result. The audit was withheld until this commitment.</p>
-      <table class="data-table prediction-table" role="table">
-        <thead><tr><th scope="col">Measure</th><th scope="col">Your forecast</th><th scope="col">Actual result</th><th scope="col">Check</th></tr></thead>
+      <h3>Why did this happen?</h3>
+      <p id="ruleEvidence"></p>
+
+      <h3 id="forecastHeading">Your forecast</h3>
+      <table class="data-table prediction-table" aria-labelledby="forecastHeading">
+        <thead><tr><th scope="col">Measure</th><th scope="col">You predicted</th><th scope="col">Actual</th></tr></thead>
         <tbody id="predictionCheckBody"></tbody>
       </table>
 
-      <h3>Proposed allocation (GP)</h3>
-      <table class="data-table" id="resultAllocTable">
-        <thead><tr><th>Group</th><th>Gross</th><th>Shift</th><th>Final</th></tr></thead>
-        <tbody id="resultAllocBody"></tbody>
-      </table>
+      <details id="resultMath">
+        <summary>Show the math</summary>
+        <p class="small" id="attemptLabel"></p>
+        <h3 id="allocationHeading">Proposed allocation (GP)</h3>
+        <table class="data-table" id="resultAllocTable" aria-labelledby="allocationHeading">
+          <thead><tr><th scope="col">Group</th><th scope="col">Gross</th><th scope="col">Shift</th><th scope="col">Final</th></tr></thead>
+          <tbody id="resultAllocBody"></tbody>
+        </table>
 
-      <p class="small">For comparison, a payroll split assigns 40,000 GP to the Captain and 20,000 GP each to the First Mate, Swabs and Deckhands.</p>
+        <p class="small">For comparison, a payroll split assigns 40,000 GP to the Captain and 20,000 GP each to the First Mate, Swabs and Deckhands.</p>
 
-      <h3>Captain&rsquo;s net gold</h3>
-      <table class="data-table" id="resultCaptainTable">
-        <thead><tr><th>Step</th><th>Amount</th></tr></thead>
-        <tbody id="resultCaptainBody"></tbody>
-      </table>
+        <h3 id="captainHeading">Captain&rsquo;s net gold</h3>
+        <table class="data-table" id="resultCaptainTable" aria-labelledby="captainHeading">
+          <thead><tr><th scope="col">Step</th><th scope="col">Amount</th></tr></thead>
+          <tbody id="resultCaptainBody"></tbody>
+        </table>
 
-      <p class="small" id="alternative"></p>
+        <p class="small" id="alternative"></p>
+      </details>
 
-      <section class="rule-evidence">
-        <h3>What the rules did</h3>
-        <div id="ruleEvidence"></div>
-      </section>
+      <button class="btn" id="toSummary">Continue to Discussion Summary</button>
+      <button class="btn btn-ghost" id="playAgainBtn">Try another strategy</button>
 
-      <label class="field-label" for="causeExplanation">Your notes (optional, included in the summary)</label>
-      <p class="small">In one or two sentences, explain which threshold, minimum adjustment, or distribution deduction caused the result.</p>
-      <textarea id="causeExplanation" rows="4"></textarea>
-
-      <!-- Discussion debrief: evidence and prompts, not a pre-written answer -->
-      <section class="debrief">
-        <h3 class="debrief-title">The Economist&rsquo;s Debrief · Use the Evidence</h3>
-        <p class="small">
-          Use the figures above to weigh your decision.
-        </p>
-        <ol class="prompt-list">
-          <li>Who would gain or lose if you switched between a payroll split and Permitted Disparity?</li>
-          <li>Would you change your decision if the Captain could pay for repairs from other funds?</li>
-        </ol>
-      </section>
-
-      <div class="reminder-box">
+      <div class="reminder-box small">
         The Brethren kept their Code simple enough to settle on deck. Real retirement plans are less
         obliging: Top-Heavy status generally depends on key employees&rsquo; accumulated account balances,
         the required minimum is based on compensation, and nondiscrimination uses more than a single
         70% line. The rules in this activity are a chart, not the whole sea.
       </div>
-
-      <button class="btn" id="toSummary">Continue to the Discussion Summary</button>
-      <button class="btn btn-ghost" id="playAgainBtn">Try another strategy (optional)</button>
     </section>
 
     <!-- SECTION 4: DISCUSSION SUMMARY -->
     <section class="card hidden" id="sec-summary">
       <h2>Discussion Board Summary</h2>
       <p class="small">
-        Copy your results and any notes before refreshing. Each replay adds another entry.
+        Copy your results before refreshing. Each replay adds another entry.
+        Paste the summary into your LMS discussion post and write your explanation there.
         If the clipboard is blocked, select the text in the box below.
       </p>
       <div class="summary-actions">
@@ -316,6 +297,6 @@
     <span>Cutlasses &amp; Compensation: An ERISA Compliance Game on the High Seas · a teaching simulation on profit-sharing allocation, nondiscrimination, and early-distribution penalties. Made by Eric McKee.</span>
   </footer>
 
-  <script src="app.js?v=voyage2"></script>
+  <script src="app.js?v=voyage3"></script>
 </body>
 </html>

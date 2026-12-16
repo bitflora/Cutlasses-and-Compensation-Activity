@@ -1,7 +1,7 @@
 # Accessibility Conformance Report
 
 **Product:** Cutlasses & Compensation, West Texas A&M University, Paul and Virginia Engler College of Business
-**Version:** Single voyage with eight outcomes, local HTML, CSS, JavaScript and assets
+**Version:** Single voyage with eight outcomes and expandable calculations in Final Reckoning
 **Report date:** 2026-12-16
 **Assessment:** The tested activity supports WCAG 2.2 and WCAG 2.1 at Levels A and AA, including the separate 2.1 parsing check. This assessment covers the activity through copying its summary. It excludes the course platform and external hosting.
 
@@ -9,7 +9,7 @@
 
 - Reviewed the source against the repository’s W3C WCAG 2.1 and 2.2 copies. Checked HTML structure, unique IDs, accessible roles, labels and calculated contrast.
 - Ran Edge 159 with Playwright at eight widths from 320 to 1366 CSS pixels. Tested keyboard and emulated touch, 200% root text sizing, increased text spacing, replay, print and blocked clipboard recovery. External requests were blocked.
-- Axe found no A or AA violations on the welcome, decision, result and summary screens at 320 and 1366 pixels. Reviewed narrow-screen tables visually. No physical phone, screen reader or student testing was performed.
+- Axe found no A or AA violations at 320 and 1366 pixels across all screens, including both states of Show the math. Reviewed narrow tables visually. No physical phone, screen reader or student testing was performed.
 
 ## WCAG 2.1 conformance
 
@@ -27,11 +27,11 @@ Related criteria share a row when the evidence applies to all of them. Supports 
 | 1.4.3 | Contrast | AA | Supports | Text meets the applicable ratios. See measured pairs below. |
 | 1.4.4 | Resize Text | AA | Supports | At double root text size the content wraps and controls remain available. |
 | 1.4.5 | Images of Text | AA | Supports | Live text throughout. The seal identifies the institution. |
-| 1.4.10 | Reflow | AA | Supports | No page overflow at 320 CSS pixels. Forecast rows stack and amounts fit in the ledger. |
+| 1.4.10 | Reflow | AA | Supports | The three-column forecast and expanded calculations fit at 320 CSS pixels without horizontal scrolling. |
 | 1.4.11 | Non-text Contrast | AA | Supports | Visible input boundaries, checked states and focus rings exceed 3 to 1. |
 | 1.4.12 | Text Spacing | AA | Supports | Tested line height 1.5, paragraph spacing 2 em, letter spacing 0.12 em and word spacing 0.16 em. |
 | 1.4.13 | Hover or Focus | AA | Not Applicable | Persistent option descriptions replace hover panels. |
-| 2.1.1–2.1.2 | Keyboard and traps | A | Supports | Native controls support Tab, arrows, Space and Enter. Focus can leave each control. |
+| 2.1.1–2.1.2 | Keyboard and traps | A | Supports | Tab and arrows navigate the controls. Enter opens Show the math, Space closes it and Tab moves to the summary button. |
 | 2.1.4 | Character shortcuts | A | Not Applicable | No single-character shortcuts. |
 | 2.2.1–2.2.2 | Timing and motion | A | Not Applicable | No deadline, automatic scrolling content or timed update. |
 | 2.3.1 | Flashes | A | Supports | No flashing content. |
@@ -49,7 +49,7 @@ Related criteria share a row when the evidence applies to all of them. Supports 
 | 3.3.3 | Error Suggestion | AA | Supports | The hint gives the whole-number range. A wrong prediction remains a valid entry. |
 | 3.3.4 | Error Prevention | AA | Not Applicable | No transactions, course submissions, grades or stored user records. |
 | 4.1.1 | Parsing | A | Supports | Checked nesting, closing order, attributes and duplicate IDs. Retained for WCAG 2.1 only. |
-| 4.1.2 | Name, Role, Value | A | Supports | Native controls, named groups, disabled states and accessible result tables. |
+| 4.1.2 | Name, Role, Value | A | Supports | Native details and summary expose the disclosure state. Headings name all three result tables. |
 | 4.1.3 | Status Messages | AA | Supports | Readiness and copy feedback use live status. Clipboard denial focuses a labelled, selected text field. |
 
 ## Additional WCAG 2.2 criteria
@@ -58,7 +58,7 @@ Related criteria share a row when the evidence applies to all of them. Supports 
 |----|------|-------|--------|-------|
 | 2.4.11 | Focus Not Obscured | AA | Supports | No overlays or sticky headers. The verdict and summary receive visible focus. |
 | 2.5.7 | Dragging Movements | AA | Supports | Every action works without dragging. |
-| 2.5.8 | Target Size | AA | Supports | Full radio labels, buttons and form fields provide targets at least 24 by 24 CSS pixels. |
+| 2.5.8 | Target Size | AA | Supports | Radio labels, buttons, form fields and Show the math provide targets at least 24 by 24 CSS pixels. |
 | 3.2.6 | Consistent Help | A | Not Applicable | No repeated help mechanism. |
 | 3.3.7 | Redundant Entry | A | Not Applicable | Replay is optional. Each new choice calls for its own forecast. |
 | 3.3.8 | Accessible Authentication | AA | Not Applicable | No authentication. |
@@ -82,6 +82,8 @@ Ratios use WCAG relative luminance. The minimum is 4.5 to 1 for ordinary text an
 | Pass | #1e3d28 | #eaf2ea | 10.49 | Pass |
 | Warning | #5a3e00 | #f9f0dc | 8.72 | Pass |
 | Mutiny | #4a1010 | #f7e9e9 | 12.96 | Pass |
+| Net gold and Show the math | #5C0025 | #fdfaf4 | 13.60 | Pass |
+| Real-world qualification | #5a4a30 | #fdfaf4 | 8.20 | Pass |
 | Copy status | #2d5a3d | #fdfaf4 | 7.63 | Pass |
 | Summary | #3a2e1c | #fdf8ee | 12.50 | Pass |
 | Footer | #6e655a | #f5efe0 | 4.98 | Pass |
