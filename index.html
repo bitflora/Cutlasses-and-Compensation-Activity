@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cutlasses &amp; Compensation: An ERISA Compliance Game on the High Seas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,500;0,600;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/cob-brand.css" />
+  <link rel="stylesheet" href="styles.css?v=voyage2" />
+  <!-- Anonymous, cookieless aggregate usage counts (GoatCounter). -->
+  <script data-goatcounter="https://epzmckee.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- WT COB institutional masthead (shared) -->
+  <header class="cob-brand" role="banner">
+    <div class="cob-brand__inner">
+      <img class="cob-brand__seal" src="assets/cob-seal.png" alt="West Texas A&amp;M University · Paul and Virginia Engler College of Business seal">
+      <div class="cob-brand__wordmark">
+        <span class="cob-brand__university">West Texas A&amp;M University</span>
+        <span class="cob-brand__college">Paul and Virginia Engler College of Business</span>
+      </div>
+    </div>
+    <div class="cob-brand__rule"></div>
+  </header>
+
+  <main class="wrap" id="main">
+    <header class="page-header">
+      <h1>Cutlasses &amp; Compensation</h1>
+      <p class="subtitle">An ERISA Compliance Game on the High Seas</p>
+      <p class="epigraph">
+        "Every man shall have an equal vote in affairs of moment; he shall have an equal title
+        to the fresh provisions, or strong liquors&hellip; and shall use them at pleasure."
+        <span class="epigraph-source">Articles of Bartholomew Roberts, c.&nbsp;1720</span>
+      </p>
+      <p class="intro">
+        Your crew captured <strong>100,000 gold pieces (GP)</strong>. As Quartermaster,
+        you must divide the pool under the Brethren&rsquo;s Code. The Captain wants
+        money for ship repairs today and savings for retirement. The crew wants a fair share.
+        Which goal will you put first?
+      </p>
+    </header>
+
+    <div class="ornament" aria-hidden="true">&#10022;</div>
+
+    <!-- SECTION 1: WELCOME / OBJECTIVES -->
+    <section class="card" id="sec-welcome">
+      <h2>Your Charge</h2>
+      <p class="small">
+        Allow 10&ndash;15 minutes for one voyage. Choose a split and decide how the Captain
+        takes the money. Predict the audit result and the Captain&rsquo;s net gold.
+        A failed plan still gives you a result to explain. Replay is optional.
+      </p>
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Compare simplified examples of pro-rata, permitted disparity and age-weighted
+            profit sharing with a proposal from the officers.</li>
+        <li>Separate the <strong>Top-Heavy</strong> trigger, its minimum contribution, and the
+            activity&rsquo;s simplified nondiscrimination proxy.</li>
+        <li>Predict before commitment, then compare your forecast with the calculation that actually
+            occurred.</li>
+        <li>See why a 10% early-distribution penalty changes the math on cash-out versus rollover.</li>
+      </ul>
+      <p class="privacy-note small">
+        Your choices, forecasts and notes stay in this tab. Refreshing clears them.
+        Copy your results before leaving. Optional anonymous counts track page visits,
+        starts, audits, replays and copy requests. No login is required.
+      </p>
+      <button class="btn" id="beginBtn">Set Sail</button>
+    </section>
+
+    <!-- SECTION 2: THE GAME (three-panel layout) -->
+    <section class="card hidden" id="sec-game">
+      <h2>The Quartermaster&rsquo;s Table</h2>
+      <p class="small">
+        Each 1% of the pool equals 1,000 GP. Use the listed shares and rules to
+        calculate your forecast. The audit stays sealed until you commit.
+      </p>
+
+      <div class="game-grid">
+
+        <!-- LEFT PANEL: LEDGER -->
+        <div class="panel panel-ledger">
+          <h3 class="panel-title">The Ship&rsquo;s Ledger</h3>
+
+          <div class="ledger-block">
+            <div class="ledger-block__label">Plunder Pool</div>
+            <div class="ledger-block__value">100,000 GP</div>
+            <div class="ledger-block__note">Employer profit-sharing pool</div>
+          </div>
+
+          <h4 class="ledger-h4">Crew &amp; Articles</h4>
+          <p class="small">The Captain (a key employee) and First Mate are highly compensated employees (HCEs).
+            Swabs and Deckhands are the other employees (NHCEs). Figures for each group are totals.</p>
+          <table class="data-table ledger-table">
+            <thead>
+              <tr><th>Rank</th><th>Age</th><th>Salary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Captain</strong></td><td>55</td><td>40,000</td></tr>
+              <tr><td><strong>First Mate</strong></td><td>45</td><td>20,000</td></tr>
+              <tr><td><strong>Swabs</strong></td><td>25</td><td>20,000</td></tr>
+              <tr><td><strong>Deckhands</strong></td><td>25</td><td>20,000</td></tr>
+              <tr class="ledger-total"><td colspan="2">Total ship payroll</td><td>100,000</td></tr>
+            </tbody>
+          </table>
+
+          <h4 class="ledger-h4">The Brethren&rsquo;s Code</h4>
+          <ul class="rules-list">
+            <li><strong>Top-Heavy:</strong> if HCEs (Captain + Mate) take more than 60% of the
+              plunder, the plan is top-heavy. Swabs must receive at least 3,000 GP, funded out of
+              the Captain&rsquo;s share.</li>
+            <li><strong>Mutiny threshold:</strong> if HCEs take 70% or more (after any top-heavy
+              fix), the plan fails nondiscrimination. The crew throws you overboard. The Captain gets 0 GP. No distribution takes place.</li>
+            <li><strong>Early withdrawal penalty:</strong> the Captain is 55. A cash distribution
+              before age 59&frac12; loses 10% to the Governor.</li>
+          </ul>
+        </div>
+
+        <!-- CENTER PANEL: LEVERS -->
+        <div class="panel panel-levers">
+          <h3 class="panel-title">The Levers</h3>
+
+          <div class="lever-section" role="radiogroup" aria-labelledby="formulaLabel">
+              <h4 class="lever-h4" id="formulaLabel">Phase 1 · Allocation Formula</h4>
+            <p class="lever-help">These invented splits let you compare incentives. Real plans calculate shares under different rules.</p>
+
+              <label class="choice-row">
+              <input type="radio" name="formula" value="prorata" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">A. Standard Pro-Rata</span>
+                <span class="choice-row__sub">Proportional to base salary</span>
+              </span>
+            </label>
+
+              <label class="choice-row">
+              <input type="radio" name="formula" value="disparity" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">B. Permitted Disparity</span>
+                <span class="choice-row__sub">A bonus for higher pay, with a larger Deckhand share in this example</span>
+              </span>
+            </label>
+
+              <label class="choice-row">
+              <input type="radio" name="formula" value="ageweight" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">C. Age-Weighted</span>
+                <span class="choice-row__sub">Extra weight for the oldest participant</span>
+              </span>
+            </label>
+
+            <label class="choice-row">
+              <input type="radio" name="formula" value="officers" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">D. Officers&rsquo; Premium</span>
+                <span class="choice-row__sub">The officers propose a higher combined share</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="lever-section" role="radiogroup" aria-labelledby="distLabel">
+            <h4 class="lever-h4" id="distLabel">Phase 2 · Captain&rsquo;s Distribution</h4>
+            <p class="lever-help">How does the Captain take his share?</p>
+
+            <label class="choice-row">
+              <input type="radio" name="distribution" value="tortuga" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">1. Cash out in Tortuga</span>
+                <span class="choice-row__sub">Available for repairs today after a 10% penalty</span>
+              </span>
+            </label>
+
+            <label class="choice-row">
+              <input type="radio" name="distribution" value="bury" />
+              <span class="choice-row__label">
+                <span class="choice-row__title">2. Bury the Treasure</span>
+                <span class="choice-row__sub">Rollover for retirement after a 1,000 GP fee. No cash for repairs today.</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="prediction-form" role="group" aria-labelledby="predictionLabel">
+            <h4 class="lever-h4" id="predictionLabel">Phase 3 · Make Your Forecast</h4>
+            <p class="lever-help" id="predictionChoice">Choose one formula and one distribution. The audit remains sealed while you decide.</p>
+
+            <label class="field-label" for="predictionStatus">Predict the compliance state</label>
+            <select id="predictionStatus" disabled>
+              <option value="">Choose a forecast&hellip;</option>
+              <option value="safe">Pass</option>
+              <option value="top-heavy">Top-Heavy pass</option>
+              <option value="mutiny">Mutiny (fail)</option>
+            </select>
+
+            <label class="field-label" for="predictionNet">Predict the Captain&rsquo;s net gold</label>
+            <div class="number-field">
+              <input id="predictionNet" type="number" min="0" max="100000" step="1" aria-describedby="finalizeHint" inputmode="numeric" disabled />
+              <span>GP</span>
+            </div>
+          </div>
+
+          <button class="btn" id="finalizeBtn" disabled>Commit Forecast and Reveal Audit</button>
+          <p class="lever-finalize-hint small" id="finalizeHint" role="status">
+            Choose both levers, then predict the compliance state and Captain&rsquo;s net gold.
+          </p>
+        </div>
+
+        <!-- RIGHT PANEL: SEALED AUDIT -->
+        <div class="panel panel-audit">
+          <h3 class="panel-title">The Sealed Audit</h3>
+          <p class="audit-tagline small">Imperial Revenue Service · reveal after commitment</p>
+          <div class="audit-empty">
+            A Top-Heavy warning alone does not sink the plan. Check the final HCE share after any transfer.
+          </div>
+          <ol class="sealed-steps">
+            <li>Add the Captain&rsquo;s and First Mate&rsquo;s starting shares.</li>
+            <li>Above 60%, transfer any shortfall below 3,000 GP to the Swabs from the Captain.</li>
+            <li>Recalculate the HCE share. At 70% or more, choose Mutiny and enter zero.</li>
+            <li>Otherwise choose Top-Heavy pass if the starting share exceeded 60%, or Pass if it didn&rsquo;t.
+              Subtract the penalty or fee from the Captain&rsquo;s adjusted allocation to find net gold.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: RESULTS -->
+    <section class="card hidden" id="sec-results">
+      <h2>Articles of Agreement · Final Reckoning</h2>
+
+      <div id="resultHeadline" class="result-headline"></div>
+      <p class="attempt-label small" id="attemptLabel"></p>
+
+      <div class="outcomes">
+        <p id="balances"></p>
+        <p id="crewOutcome"></p>
+      </div>
+      <h3>Prediction check</h3>
+      <p class="small">Your forecast is shown beside the actual result. The audit was withheld until this commitment.</p>
+      <table class="data-table prediction-table" role="table">
+        <thead><tr><th scope="col">Measure</th><th scope="col">Your forecast</th><th scope="col">Actual result</th><th scope="col">Check</th></tr></thead>
+        <tbody id="predictionCheckBody"></tbody>
+      </table>
+
+      <h3>Proposed allocation (GP)</h3>
+      <table class="data-table" id="resultAllocTable">
+        <thead><tr><th>Group</th><th>Gross</th><th>Shift</th><th>Final</th></tr></thead>
+        <tbody id="resultAllocBody"></tbody>
+      </table>
+
+      <p class="small">For comparison, a payroll split assigns 40,000 GP to the Captain and 20,000 GP each to the First Mate, Swabs and Deckhands.</p>
+
+      <h3>Captain&rsquo;s net gold</h3>
+      <table class="data-table" id="resultCaptainTable">
+        <thead><tr><th>Step</th><th>Amount</th></tr></thead>
+        <tbody id="resultCaptainBody"></tbody>
+      </table>
+
+      <p class="small" id="alternative"></p>
+
+      <section class="rule-evidence">
+        <h3>What the rules did</h3>
+        <div id="ruleEvidence"></div>
+      </section>
+
+      <label class="field-label" for="causeExplanation">Your notes (optional, included in the summary)</label>
+      <p class="small">In one or two sentences, explain which threshold, minimum adjustment, or distribution deduction caused the result.</p>
+      <textarea id="causeExplanation" rows="4"></textarea>
+
+      <!-- Discussion debrief: evidence and prompts, not a pre-written answer -->
+      <section class="debrief">
+        <h3 class="debrief-title">The Economist&rsquo;s Debrief · Use the Evidence</h3>
+        <p class="small">
+          Use the figures above to weigh your decision.
+        </p>
+        <ol class="prompt-list">
+          <li>Who would gain or lose if you switched between a payroll split and Permitted Disparity?</li>
+          <li>Would you change your decision if the Captain could pay for repairs from other funds?</li>
+        </ol>
+      </section>
+
+      <div class="reminder-box">
+        The Brethren kept their Code simple enough to settle on deck. Real retirement plans are less
+        obliging: Top-Heavy status generally depends on key employees&rsquo; accumulated account balances,
+        the required minimum is based on compensation, and nondiscrimination uses more than a single
+        70% line. The rules in this activity are a chart, not the whole sea.
+      </div>
+
+      <button class="btn" id="toSummary">Continue to the Discussion Summary</button>
+      <button class="btn btn-ghost" id="playAgainBtn">Try another strategy (optional)</button>
+    </section>
+
+    <!-- SECTION 4: DISCUSSION SUMMARY -->
+    <section class="card hidden" id="sec-summary">
+      <h2>Discussion Board Summary</h2>
+      <p class="small">
+        Copy your results and any notes before refreshing. Each replay adds another entry.
+        If the clipboard is blocked, select the text in the box below.
+      </p>
+      <div class="summary-actions">
+        <button class="btn" id="copyBtn">Copy Discussion Summary</button>
+        <button class="btn btn-ghost" id="printBtn">Print / Save as PDF</button>
+      </div>
+      <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+      <pre id="summary"></pre>
+      <label class="field-label hidden" id="fallbackLabel" for="summaryFallback">
+        Copy the summary below and paste it into the discussion board:
+      </label>
+      <textarea id="summaryFallback" readonly rows="20" class="hidden"></textarea>
+    </section>
+  </main>
+
+  <footer class="bottombar">
+    <span>Cutlasses &amp; Compensation: An ERISA Compliance Game on the High Seas · a teaching simulation on profit-sharing allocation, nondiscrimination, and early-distribution penalties. Made by Eric McKee.</span>
+  </footer>
+
+  <script src="app.js?v=voyage2"></script>
+</body>
+</html>
